@@ -4,15 +4,15 @@
 // =====================================================
 
 const CONFIG = {
-  weddingDate: "2027-01-31T07:00:00+07:00",   // Akad mulai 07.00 WIB
+  weddingDate: "2027-01-30T07:00:00+07:00",   // Akad mulai 07.00 WIB
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbzPp2r9r2aWqKbAEx3VRgHG7Vz4H5SwbdHUa7fKEb0KmyS2v14DALWtYEm9MO6B_XP_/exec",  // URL Web App berakhiran /exec
 
   // Isi data berikut (kosongkan "" untuk membiarkan teks bawaan di index.html)
   ortuPria: "Bpk Arif Rahman dan Ibu Marsah",        // contoh: "Bapak A & Ibu B"
   ortuWanita: "Bpk Suhada dan Ibu Erni Hariyani",      // contoh: "Bapak C & Ibu D"
-  lokasiNama: "",      // contoh: "Masjid Al-Ikhlas"
-  lokasiAlamat: "",    // contoh: "Jl. Mawar No. 1, Jakarta"
-  mapsUrl: ""          // link Google Maps lokasi
+  lokasiNama: "Masjid Agung Serang Banten Ats-Tsauroh",      // contoh: "Masjid Al-Ikhlas"
+  lokasiAlamat: "Link pegantungan masjid Ats sauroh, rt01, RW.07, Cimuncang, Kec. Serang, Kota Serang, Banten 42111",    // contoh: "Jl. Mawar No. 1, Jakarta"
+  mapsUrl: "https://maps.app.goo.gl/4HB1s1E88BqQDYNf8?g_st=ic"          // link Google Maps lokasi
 };
 
 // Isi teks dari CONFIG
