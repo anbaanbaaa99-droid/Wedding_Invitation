@@ -7,7 +7,7 @@
 <meta property="og:title" content="The Wedding of Fikri & Syifa">
 <meta property="og:description" content="Sabtu, 30 Januari 2027">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Mansalva&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script>
 /* Jika PNG belum diunggah, otomatis pakai gambar vektor bawaan */
 function imgFb(i){var N="http://www.w3.org/2000/svg",s=document.createElementNS(N,"svg"),u=document.createElementNS(N,"use");s.setAttribute("class",i.className);u.setAttribute("href","#"+i.dataset.fb);s.appendChild(u);i.replaceWith(s)}
@@ -15,6 +15,12 @@ function imgFb(i){var N="http://www.w3.org/2000/svg",s=document.createElementNS(
 <noscript><style>.cover{display:none!important}#content[hidden]{display:block!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="locked">
+<audio id="bgm" loop preload="auto"></audio>
+<button id="musicBtn" class="music" type="button" aria-label="Putar musik" hidden>
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <span class="slash"></span>
+</button>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="leafy" viewBox="0 0 400 70"><path d="M0 18C100 55 250 62 400 22" fill="none" stroke="#6f8a45" stroke-width="3"/><g fill="#6f8a45"><ellipse cx="40" cy="30" rx="15" ry="5" transform="rotate(-35 40 30)"/><ellipse cx="60" cy="48" rx="15" ry="5" transform="rotate(30 60 48)"/><ellipse cx="130" cy="42" rx="15" ry="5" transform="rotate(-30 130 42)"/><ellipse cx="150" cy="60" rx="15" ry="5" transform="rotate(30 150 60)"/><ellipse cx="225" cy="50" rx="15" ry="5" transform="rotate(-30 225 50)"/><ellipse cx="245" cy="68" rx="15" ry="5" transform="rotate(30 245 68)"/><ellipse cx="320" cy="38" rx="15" ry="5" transform="rotate(-30 320 38)"/><ellipse cx="340" cy="54" rx="15" ry="5" transform="rotate(30 340 54)"/></g></symbol>
  <symbol id="tulip" viewBox="0 0 40 70"><path d="M20 68C18 50 22 40 20 28" fill="none" stroke="#6f8a45" stroke-width="2.5"/><ellipse cx="12" cy="54" rx="9" ry="3.5" fill="#6f8a45" transform="rotate(-40 12 54)"/><path d="M9 6Q9 29 20 29Q31 29 31 6L25 13L20 3L15 13Z" fill="#e8788c"/></symbol>
@@ -139,7 +145,7 @@ function imgFb(i){var N="http://www.w3.org/2000/svg",s=document.createElementNS(
   </footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 <script>
 // Pengaman: jika script.js gagal dimuat, tombol tetap bisa membuka undangan
 window.addEventListener("load", function () {

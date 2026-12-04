@@ -5,6 +5,7 @@
 
 const CONFIG = {
   weddingDate: "2027-01-30T07:00:00+07:00",   // Akad mulai 07.00 WIB
+  musik: "musik.mp3",                         // nama file musik (taruh sefolder dengan index.html)
   appsScriptUrl: "MASUKKAN_URL_APPS_SCRIPT",  // URL Web App berakhiran /exec
 
   // Isi data berikut (kosongkan "" untuk membiarkan teks bawaan di index.html)
@@ -57,6 +58,26 @@ if (guest) {
   $("nama").value = guest;
 }
 
+// ---------- Musik latar ----------
+const bgm = $("bgm"), musicBtn = $("musicBtn");
+function setMusicUI(on) {
+  musicBtn.classList.toggle("on", on);
+  musicBtn.setAttribute("aria-label", on ? "Matikan musik" : "Putar musik");
+}
+function startMusic() {
+  if (!CONFIG.musik) return;
+  if (!bgm.getAttribute("src")) bgm.src = CONFIG.musik;
+  musicBtn.hidden = false;
+  bgm.play().then(() => setMusicUI(true)).catch(() => setMusicUI(false));
+}
+musicBtn.addEventListener("click", () => {
+  if (bgm.paused) { bgm.play().then(() => setMusicUI(true)).catch(() => {}); }
+  else { bgm.pause(); setMusicUI(false); }
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && !bgm.paused) { bgm.pause(); setMusicUI(false); }
+});
+
 // ---------- Buka undangan ----------
 function openInvitation() {
   const cover = $("cover");
@@ -67,6 +88,7 @@ function openInvitation() {
   window.scrollTo(0, 0);
   startReveal();
   setTimeout(() => { cover.style.display = "none"; }, 1100);
+  startMusic();
 }
 $("openBtn").addEventListener("click", openInvitation);
 
