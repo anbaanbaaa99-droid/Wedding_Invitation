@@ -5,14 +5,15 @@
 
 const CONFIG = {
   weddingDate: "2027-01-30T07:00:00+07:00",   // Akad mulai 07.00 WIB
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbzPp2r9r2aWqKbAEx3VRgHG7Vz4H5SwbdHUa7fKEb0KmyS2v14DALWtYEm9MO6B_XP_/exec",  // URL Web App berakhiran /exec
+  appsScriptUrl: "MASUKKAN_URL_APPS_SCRIPT",  // URL Web App berakhiran /exec
 
   // Isi data berikut (kosongkan "" untuk membiarkan teks bawaan di index.html)
-  ortuPria: "Bpk Arif Rahman dan Ibu Marsah",        // contoh: "Bapak A & Ibu B"
-  ortuWanita: "Bpk Suhada dan Ibu Erni Hariyani",      // contoh: "Bapak C & Ibu D"
-  lokasiNama: "Masjid Agung Serang Banten Ats-Tsauroh",      // contoh: "Masjid Al-Ikhlas"
-  lokasiAlamat: "Link pegantungan masjid Ats sauroh, rt01, RW.07, Cimuncang, Kec. Serang, Kota Serang, Banten 42111",    // contoh: "Jl. Mawar No. 1, Jakarta"
-  mapsUrl: "https://maps.app.goo.gl/4HB1s1E88BqQDYNf8?g_st=ic"          // link Google Maps lokasi
+  ortuPria: "",        // contoh: "Bapak A & Ibu B"
+  ortuWanita: "",      // contoh: "Bapak C & Ibu D"
+  lokasiNama: "",      // contoh: "Masjid Al-Ikhlas"
+  lokasiAlamat: "",    // contoh: "Jl. Mawar No. 1, Jakarta"
+  mapsUrl: "",         // link Google Maps lokasi (untuk tombol "Buka Maps")
+  mapsEmbed: ""        // opsional: link embed dari Google Maps (Bagikan > Sematkan peta > salin isi src="...")
 };
 
 // Isi teks dari CONFIG
@@ -25,6 +26,16 @@ if (CONFIG.mapsUrl) {
   m.href = CONFIG.mapsUrl;
   m.hidden = false;
 }
+
+// Peta tampil otomatis dari mapsEmbed, atau dari nama + alamat lokasi
+(function () {
+  const q = [CONFIG.lokasiNama, CONFIG.lokasiAlamat].filter(Boolean).join(", ");
+  const src = CONFIG.mapsEmbed || (q ? "https://www.google.com/maps?q=" + encodeURIComponent(q) + "&output=embed" : "");
+  if (src) {
+    document.getElementById("mapFrame").src = src;
+    document.getElementById("mapBox").hidden = false;
+  }
+})();
 
 window.__inv = true; // penanda script.js berhasil dimuat
 const $ = (id) => document.getElementById(id);
@@ -55,7 +66,6 @@ function openInvitation() {
   document.body.classList.remove("locked");
   window.scrollTo(0, 0);
   startReveal();
-  playMusic();
   setTimeout(() => { cover.style.display = "none"; }, 1100);
 }
 $("openBtn").addEventListener("click", openInvitation);
@@ -176,48 +186,4 @@ form.addEventListener("submit", (e) => {
       btn.disabled = false;
       btn.textContent = "Kirim";
     });
-});
-
-// ---------- Salin rekening / alamat ----------
-document.querySelectorAll("[data-copy]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const text = $(btn.dataset.copy).textContent.trim();
-    const done = () => toast("Berhasil disalin");
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(fallback);
-    } else fallback();
-    function fallback() {
-      const t = document.createElement("textarea");
-      t.value = text; document.body.appendChild(t); t.select();
-      try { document.execCommand("copy"); done(); } catch (e) { toast("Gagal menyalin"); }
-      t.remove();
-    }
-  });
-});
-
-// ---------- Musik latar: Selalu Bahagia, Ya (Luthfi & Hanggini) ----------
-// Letakkan file MP3 di folder musik/ dengan nama selalu-bahagia-ya.mp3
-const bgm = $("bgm");
-const musicBtn = $("musicBtn");
-let wantPlay = false;
-bgm.volume = 0.6;
-function setPlaying(on) {
-  musicBtn.classList.toggle("playing", on);
-}
-function playMusic() {
-  if (bgm.error) { musicBtn.hidden = true; return; }
-  musicBtn.hidden = false;
-  bgm.play().then(() => { wantPlay = true; setPlaying(true); }).catch(() => setPlaying(false));
-}
-musicBtn.addEventListener("click", () => {
-  if (bgm.paused) {
-    bgm.play().then(() => { wantPlay = true; setPlaying(true); }).catch(() => toast("Musik tidak dapat diputar"));
-  } else {
-    bgm.pause(); wantPlay = false; setPlaying(false);
-  }
-});
-bgm.addEventListener("error", () => { musicBtn.hidden = true; });
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) bgm.pause();
-  else if (wantPlay) bgm.play().catch(() => {});
 });

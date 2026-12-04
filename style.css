@@ -74,69 +74,34 @@ footer{padding-bottom:90px}
 .green .nm{font-size:2.9rem}
 footer .nm{font-size:2.6rem}
 
-/* ===== SLIDE BERFRAME BUNGA ===== */
-.slide{aspect-ratio:9/16;container-type:inline-size;padding:0;gap:0;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fffdf8 0%,var(--cream) 60%,#f1ecde 100%)}
-.artframe{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
-.slide-in{position:relative;z-index:1;width:62%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw}
-.slide-in .small{font-size:3.4cqw}
-.slide-in .body{font-size:3.7cqw;line-height:1.55;max-width:none}
-.slide-in .names{font-size:9cqw;text-wrap:balance}
-.slide-in .nm{font-size:10.5cqw}
-.slide-in .bl{width:11cqw;height:11cqw;margin:2cqw 0}
-.slide-in .btn{font-size:3.6cqw;padding:2.2cqw 6cqw;margin-top:2cqw}
-.slide-in .leafy.mini{width:40cqw;height:7cqw;margin:1cqw 0;max-width:none}
-.slide-akad .names{color:var(--olive)}
-@supports not (container-type:inline-size){.slide-in .small{font-size:.75rem}.slide-in .body{font-size:.85rem}.slide-in .names{font-size:2rem}.slide-in .nm{font-size:2.4rem}}
+/* Perbaikan label form: teks samar (warna terang di atas kartu krem) */
+.olive form label{color:var(--ink);font-weight:600;opacity:1}
+.olive form .body{color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#8a746d;opacity:1}
 
-/* ===== PERBAIKAN WARNA TEKS FORM KONFIRMASI KEHADIRAN ===== */
-/* Penyebab: aturan ".olive label" (krem terang) menimpa label di dalam form yang berlatar krem,
-   sehingga tulisan hampir tidak terlihat. Aturan di bawah lebih spesifik agar label gelap & jelas. */
-.olive form label{color:var(--ink);font-weight:600;font-size:.9rem}
-.olive form input,.olive form select,.olive form textarea{color:#2e1814;background:#fff;border:1.5px solid #a58b80}
-.olive form input::placeholder,.olive form textarea::placeholder{color:#7a645c;opacity:1}
-.olive form select:invalid{color:#6b564f}
-.olive form select option{color:#2e1814}
-.olive form input:focus,.olive form select:focus,.olive form textarea:focus{border-color:var(--red)}
-.wish small{opacity:1;color:#6b564f}
-.muted{color:#6b564f}
+/* Gulir per-slide */
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.wrap>section,.wrap>footer{min-height:100vh;min-height:100svh;justify-content:center;scroll-snap-align:start;scroll-snap-stop:normal}
+.quote{overflow-x:clip}
+.quote .leafy{position:absolute;top:0;left:50%;transform:translateX(-50%);width:130%;margin:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* ===== HADIAH ===== */
-.giftcard{width:100%;max-width:340px;border:2px solid var(--leaf);border-radius:16px;background:#fffdf8;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px}
-.giftcard .bank{font:400 1.4rem 'Mansalva',cursive;color:var(--red)}
-.giftcard .rek{font:600 1.5rem 'Lora',serif;letter-spacing:.08em;color:var(--ink)}
-.giftcard .body{max-width:none;overflow-wrap:anywhere}
+/* Bunga PNG: pojok cover & pembatas antar slide, bergoyang pelan */
+img.cn{width:150px;height:auto;max-width:none;transform-origin:var(--o,0 0)}
+.c1{--o:0 0}.c2{--o:100% 0}.c3{--o:0 100%}.c4{--o:100% 100%}
+.cn{animation:grow 1.8s ease-out both,angin 7s ease-in-out 1.8s infinite}
+.c2{animation-delay:0s,2.2s}.c3{animation-delay:0s,2.6s}.c4{animation-delay:0s,3s}
+@keyframes angin{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(2.2deg)}}
+.sep{position:absolute;left:0;bottom:-22px;z-index:2;width:100%;max-width:none;height:auto;pointer-events:none;transform-origin:50% 100%;animation:goyang 6s ease-in-out infinite}
+svg.sep{height:60px}
+@keyframes goyang{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
 
-/* ===== TIMELINE: SULUR & BUNGA ===== */
-.story{padding-left:34px;margin-top:58px;margin-bottom:50px}
-.story::before{left:0;top:6px;bottom:6px;width:24px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='90' viewBox='0 0 24 90'%3E%3Cpath d='M12 0C5 15 19 30 12 45C5 60 19 75 12 90' fill='none' stroke='%237d2a45' stroke-width='2.4' stroke-linecap='round'/%3E%3Cellipse cx='6' cy='22' rx='6' ry='2.4' fill='%236f8a45' transform='rotate(-35 6 22)'/%3E%3Cellipse cx='18' cy='68' rx='6' ry='2.4' fill='%236f8a45' transform='rotate(35 18 68)'/%3E%3C/svg%3E") repeat-y center top}
-.story>div::after{display:none}
-.story .fl{position:absolute;left:-36px;top:-2px;width:28px;height:28px;max-width:none}
-.story .cap{position:absolute;left:-12px;width:48px;height:60px;max-width:none}
-.story .cap.top{top:-52px}.story .cap.bot{bottom:-52px}
+/* Penyesuaian untuk PNG mawar */
+img.cn{width:min(46vw,200px)}
+.sep{left:4%;width:92%;bottom:0;transform-origin:50% 50%;animation:goyang 6s ease-in-out infinite}
+@keyframes goyang{0%,100%{transform:translateY(50%) rotate(-.8deg)}50%{transform:translateY(50%) rotate(.8deg)}}
 
-/* ===== SAVE THE DATE ===== */
-.olive .lead{font-size:1.25rem;max-width:none}
-.dateline{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;line-height:1.25;margin-top:8px}
-.dateline span{text-wrap:balance}
-.dateline .df{width:42px;height:42px;flex:none;max-width:none}
-
-/* ===== TANDA KASIH ===== */
-.gift .just{text-align:justify;text-justify:inter-word;hyphens:auto;max-width:340px;width:100%}
-
-/* ===== BUNGA BERJATUHAN (di semua halaman) ===== */
-.petals{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
-.pt{position:absolute;top:0;left:var(--l);width:var(--s);height:var(--s);opacity:.9;animation:fallflower var(--t) linear var(--d) infinite;will-change:transform}
-@keyframes fallflower{
- 0%{transform:translate(0,-8vh) rotate(0)}
- 25%{transform:translate(22px,24vh) rotate(90deg)}
- 50%{transform:translate(-16px,52vh) rotate(180deg)}
- 75%{transform:translate(20px,80vh) rotate(270deg)}
- 100%{transform:translate(0,110vh) rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.petals{display:none}}
-
-/* ===== TOMBOL MUSIK ===== */
-.music{position:fixed;right:14px;bottom:20px;z-index:80;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--olive);background:rgba(249,245,239,.94);color:var(--olive);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.music[hidden]{display:none}
-.music svg{width:22px;height:22px}
-.music.playing{background:var(--olive);color:#fff;animation:spin 6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* Peta lokasi */
+.mapbox{margin:14px 0;border-radius:14px;overflow:hidden;border:2px solid #e8899a;background:#eee}
+.mapbox[hidden]{display:none}
+.mapbox iframe{display:block;width:100%;height:220px;border:0}
